@@ -20,20 +20,23 @@
     --accent-dark: #b20710;
     --border: rgba(255,255,255,0.10);
 
-    /* BACKGROUND PICTURE: change the file name and strength here */
-    --bg-image: url("background.jpg");
-    --bg-opacity: 0.18;         /* 0 = invisible, 1 = solid */
 }
 
-/* See-through background picture */
+/* Sunset sky background, matched to the profile photo */
 body::before {
     content: "";
     position: fixed;
     inset: 0;
     z-index: -1;
-    background: var(--bg-image) center / cover no-repeat;
-    opacity: var(--bg-opacity);
     pointer-events: none;
+    background:
+        radial-gradient(ellipse 90% 35% at 50% 105%, rgba(255,166,92,0.35), transparent),
+        linear-gradient(180deg,
+            #0a1538 0%,
+            #16245a 35%,
+            #2f2561 60%,
+            #53305f 80%,
+            #7a3d52 100%);
 }
 
 body {
@@ -960,4 +963,49 @@ span,
 
 .image-frame {
     box-shadow: 0 0 45px rgba(229,9,20,0.35);
+}
+
+
+/* =================================
+   SUNSET THEME (matches the photo)
+================================= */
+
+:root {
+    --background: #0a1538;
+    --muted: #d3d5e8;
+    --accent-light: #ffab76;
+    --card: rgba(12,18,48,0.72);
+    --border: rgba(255,255,255,0.14);
+}
+
+.header { background: rgba(10,21,56,0.92); }
+.section-alt { background: rgba(6,10,32,0.45); }
+.footer { background: rgba(6,10,32,0.85); }
+.hero {
+    background: radial-gradient(circle at 80% 50%, rgba(255,140,90,0.22), transparent 40%);
+}
+.certificate-item { background: var(--card); border-color: var(--border); }
+
+@media screen and (max-width: 700px) {
+    .nav-links { background: #101a45; }
+}
+
+/* PHOTO FRAME: sunset gradient arch with soft glow */
+.image-frame {
+    border: 5px solid transparent;
+    background:
+        linear-gradient(#16245a, #16245a) padding-box,
+        linear-gradient(180deg, #4a63c8, #a56fc4 45%, #ff8a5c 75%, #ffd08a) border-box;
+    box-shadow:
+        0 0 0 7px rgba(255,255,255,0.06),
+        0 18px 60px rgba(255,138,92,0.40);
+}
+
+.image-frame img {
+    object-position: center bottom;
+    border-radius: 155px 155px 15px 15px;
+}
+
+.image-decoration {
+    border: 1px solid rgba(255,171,118,0.55);
 }
