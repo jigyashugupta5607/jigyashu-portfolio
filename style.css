@@ -1,3 +1,4 @@
+
 /* =================================
    GLOBAL SETTINGS
 ================================= */
@@ -10,30 +11,13 @@
 }
 
 :root {
-    --background: #0a0a0a;
-    --secondary: #141414;
-    --card: #181818;
-    --text: #ffffff;
-    --muted: #b3b3b3;
-    --accent: #e50914;          /* main red: buttons, borders */
-    --accent-light: #ff4b52;    /* brighter red: small text */
-    --accent-dark: #b20710;
-    --border: rgba(255,255,255,0.10);
-
-    /* BACKGROUND PICTURE: change the file name and strength here */
-    --bg-image: url("background.jpg");
-    --bg-opacity: 0.18;         /* 0 = invisible, 1 = solid */
-}
-
-/* See-through background picture */
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    background: var(--bg-image) center / cover no-repeat;
-    opacity: var(--bg-opacity);
-    pointer-events: none;
+    --background: #080e1c;
+    --secondary: #101a2d;
+    --card: #111e33;
+    --text: #f4f6fa;
+    --muted: #a5afc1;
+    --accent: #d6b36a;
+    --border: rgba(255,255,255,0.09);
 }
 
 body {
@@ -59,7 +43,7 @@ a {
 }
 
 .section-alt {
-    background: rgba(20,20,20,0.75);
+    background: var(--secondary);
 }
 
 span {
@@ -74,7 +58,7 @@ span {
     position: sticky;
     top: 0;
     z-index: 1000;
-    background: rgba(0,0,0,0.92);
+    background: rgba(8,14,28,0.95);
     backdrop-filter: blur(15px);
     border-bottom: 1px solid var(--border);
 }
@@ -135,7 +119,7 @@ span {
     background:
         radial-gradient(
             circle at 80% 50%,
-            rgba(229,9,20,0.22),
+            rgba(40,62,105,0.25),
             transparent 40%
         );
 }
@@ -193,11 +177,11 @@ span {
 
 .btn-primary {
     background: var(--accent);
-    color: #ffffff;
+    color: #101522;
 }
 
 .btn-primary:hover {
-    background: #f6121d;
+    background: #f0d18d;
     transform: translateY(-3px);
 }
 
@@ -255,7 +239,7 @@ span {
     position: absolute;
     width: 310px;
     height: 370px;
-    border: 1px solid rgba(229,9,20,0.45);
+    border: 1px solid rgba(214,179,106,0.4);
     border-radius: 160px 160px 20px 20px;
     top: 17px;
     left: calc(50% - 135px);
@@ -469,7 +453,7 @@ span {
 .footer {
     padding: 25px 0;
     border-top: 1px solid var(--border);
-    background: #000000;
+    background: #060a13;
 }
 
 .footer .container {
@@ -539,8 +523,8 @@ span {
 
     padding: 18px;
 
-    background: #181818;
-    border: 1px solid #2f2f2f;
+    background: #101a2d;
+    border: 1px solid #26344c;
     border-radius: 12px;
 
     box-sizing: border-box;
@@ -552,7 +536,7 @@ span {
 
 .certificate-item:hover {
     transform: translateY(-4px);
-    border-color: #e50914;
+    border-color: #d6b36a;
 }
 
 /* Certificate thumbnail */
@@ -596,7 +580,7 @@ span {
 }
 
 .certificate-details p {
-    color: #b3b3b3;
+    color: #aab5c8;
     font-size: 13px;
     line-height: 1.6;
 
@@ -610,17 +594,17 @@ span {
 }
 
 .certificate-list::-webkit-scrollbar-track {
-    background: #222222;
+    background: #172238;
     border-radius: 10px;
 }
 
 .certificate-list::-webkit-scrollbar-thumb {
-    background: #e50914;
+    background: #d6b36a;
     border-radius: 10px;
 }
 
 .certificate-list::-webkit-scrollbar-thumb:hover {
-    background: #ff2a33;
+    background: #f0cc83;
 }
 
 /* ==========================================
@@ -684,7 +668,7 @@ span {
 }
 
 .viewer-close:hover {
-    color: #e50914;
+    color: #d6b36a;
 }
 
 /* ==========================================
@@ -779,11 +763,11 @@ img {
         left: 0;
         width: 100%;
         padding: 25px;
-        background: #181818;
+        background: #101a2d;
         flex-direction: column;
         align-items: flex-start;
         gap: 20px;
-        border-bottom: 1px solid #2f2f2f;
+        border-bottom: 1px solid #26344c;
         z-index: 999;
     }
 
@@ -900,64 +884,4 @@ img {
         width: 210px;
         height: 260px;
     }
-}
-
-
-/* =================================
-   PREMIUM RED TOUCHES
-================================= */
-
-/* small red text uses the brighter shade so it stays readable */
-span,
-.eyebrow,
-.hero h2,
-.education-card h4,
-.status,
-.nav-links a:hover,
-.hero-socials a:hover,
-.btn-outline:hover,
-.footer a:hover {
-    color: var(--accent-light);
-}
-
-.logo,
-.logo span {
-    color: var(--accent);
-}
-
-.language-list span {
-    color: var(--text);
-}
-
-.btn {
-    border-radius: 6px;
-}
-
-.btn-primary {
-    background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-    box-shadow: 0 8px 24px rgba(229,9,20,0.35);
-}
-
-.btn-primary:hover {
-    box-shadow: 0 12px 32px rgba(229,9,20,0.55);
-}
-
-.contact-nav:hover {
-    background: var(--accent);
-}
-
-.nav-links a.contact-nav:hover {
-    color: #ffffff;
-}
-
-.education-card:hover,
-.certification-card:hover,
-.project-placeholder:hover,
-.skill-card:hover,
-.certificate-item:hover {
-    box-shadow: 0 14px 35px rgba(229,9,20,0.25);
-}
-
-.image-frame {
-    box-shadow: 0 0 45px rgba(229,9,20,0.35);
 }
